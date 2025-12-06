@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASH KAMBLI | Professional DJ Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff00ff;
+            --dark: #121212;
+            --light: #f8f8f8;
+            --accent: #00ffff;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(18, 18, 18, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(https://i.pinimg.com/1200x/93/83/3d/93833d4cdaac20762432ce568a334d7f.jpg) no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .section-title p {
+            color: #ffffff;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgb(0, 0, 0);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(145deg, rgba(138, 43, 226, 0.1), rgba(255, 0, 255, 0.1));
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Past Events */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: rgb(0, 0, 0);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: scale(1.03);
+        }
+
+        .event-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .event-card:hover .event-img img {
+            transform: scale(1.1);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .event-date {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(90, 86, 86, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .contact-form {
+            background: rgb(87, 42, 109);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--light);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+
+
+        /* ======================================frgrgfgdg===================== */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        .vision-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 8%;
+            background: linear-gradient(to right, #0a0a0a 60%, #250835 40%);
+            gap: 40px;
+        }
+
+        .text-panel {
+            max-width: 80%;
+        }
+
+        .main-headingssss {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .paragraph-zone p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+
+        .stats-strip {
+            display: flex;
+            gap: 30px;
+            justify-content: flex-start;
+        }
+
+        .stat-unit {
+            text-align: center;
+        }
+
+        .stat-unit h4 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e38df4;
+            margin-bottom: 8px;
+        }
+
+        .stat-unit span {
+            display: block;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .visual-panel {
+            flex: 1;
+            text-align: center;
+        }
+
+        .media-box {
+            margin: 0;
+        }
+
+        .media-box img {
+            max-width: 450px;
+            border-radius: 22px;
+            border: 4px solid #d6a7f0;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .media-box img:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 12px 30px rgb(255, 255, 255);
+        }
+
+        @media (max-width: 900px) {
+            .vision-area {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .text-panel {
+                max-width: 100%;
+            }
+
+            .stats-strip {
+                justify-content: center;
+            }
+        }
+
+
+
+        /* ===================-poijhgftyuiop[-++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1f1f1f);
+            margin: 0;
+            color: #f9f9f9;
+        }
+
+        .service-feedback-area {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 20px;
+        }
+
+        .service-feedback-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-feedback-title {
+            font-size: 2.5rem;
+            color: #ff0077;
+        }
+
+        .main-feedback-title mark {
+            background: none;
+            color: #ff0077;
+            font-weight: bold;
+        }
+
+        .sub-feedback-title {
+            font-size: 1.1rem;
+            color: #bbb;
+        }
+
+        .service-feedback-wrapper {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .service-card {
+            background: #111;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(255, 0, 119, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feedback-quote {
+            font-size: 1rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #eee;
+        }
+
+        .client-detail {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #ff0077;
+            font-weight: bold;
+        }
+
+
+        /* ======================================================dj============================ */
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #0b0b0f;
+            color: #ffffff;
+        }
+
+        .gear-section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .gear-section header h1 {
+            font-size: 42px;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .gear-section header p {
+            font-size: 16px;
+            color: #ffffff;
+            margin-bottom: 50px;
+        }
+
+        .equipment-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        article.equip-card {
+            background: rgb(0, 0, 0);
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        article.equip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgb(160, 99, 221);
+        }
+
+        .equip-media {
+            margin-bottom: 20px;
+        }
+
+        .equip-media img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }
+
+        article.equip-card:hover .equip-media img {
+            transform: scale(1.1);
+        }
+
+        .equip-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .equip-desc {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .equip-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">KAMBLI <span>VISION</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>ELEVATE YOUR EVENT WITH PREMIUM DJ EXPERIENCE</h1>
+            <p>Professional DJ services for clubs, festivals, and private parties. Creating unforgettable musical
+                journeys that keep the energy high and the dance floor packed.</p>
+            <a href="#contact" class="btn">Book Your Event</a>
+        </div>
+    </section>
+
+
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We provide premium DJ services for various events, ensuring the perfect atmosphere and unforgettable
+                    experience.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Club Nights</h3>
+                    <p>High-energy sets designed to keep the dance floor packed all night long. Perfect for clubs and
+                        bars.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Festivals</h3>
+                    <p>Large-scale performances with state-of-the-art sound and lighting systems for festival crowds.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Private Parties</h3>
+                    <p>Tailored music selections for weddings, corporate events, and private celebrations of all sizes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events Section -->
+    <section id="events" style="background: rgba(0, 0, 0, 0.3);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Past Events</h2>
+                <p>Check out some of our recent performances and events that we've rocked with our music.</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/736x/0b/a6/08/0ba608bb07cf01ebdd493c270528b4fc.jpg"
+                            alt="Summer Festival 2023">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">June 15, 2023</span>
+                        <h3>Summer Festival 2023</h3>
+                        <p>Massive outdoor festival with over 10,000 attendees. Played a 2-hour set of progressive house
+                            and techno.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/1200x/df/a3/ce/dfa3ce01d1fd69a969d5aa2caba035f2.jpg"
+                            alt="Luxury Wedding">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">April 22, 2023</span>
+                        <h3>Luxury Wedding</h3>
+                        <p>Elegant wedding reception with customized playlist to match the couple's taste and
+                            atmosphere.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/1200x/e7/81/97/e78197ea65ff668a7f78badd07f1c01a.jpg"
+                            alt="Club Resonance">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">May 30, 2023</span>
+                        <h3>Club Resonance Night</h3>
+                        <p>Weekly residency at the top club in the city. Featured special guest performers and new
+                            tracks.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/1200x/92/79/85/927985e6346ecdad2f72254246122808.jpg"
+                            alt="Club Resonance">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">May 30, 2023</span>
+                        <h3>Corporate Events</h3>
+                        <p>Weekly residency at the top club in the city. Featured special guest performers and new
+                            tracks.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/736x/c4/d2/48/c4d24863c47deb3a5e5da746f8fefddc.jpg"
+                            alt="Club Resonance">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">May 30, 2023</span>
+                        <h3>Private Parties</h3>
+                        <p>Weekly residency at the top club in the city. Featured special guest performers and new
+                            tracks.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="https://i.pinimg.com/1200x/b5/4d/e8/b54de8b471b9fad7880130b2728c26f4.jpg"
+                            alt="Club Resonance">
+                    </div>
+                    <div class="event-content">
+                        <span class="event-date">May 30, 2023</span>
+                        <h3>Nightlife Events</h3>
+                        <p>Weekly residency at the top club in the city. Featured special guest performers and new
+                            tracks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+
+
+
+    <!--  =====================================================-->
+    <section class="vision-area">
+
+        <article class="text-panel">
+            <header class="headline-wrapper">
+                <h2 class="main-headingssss">Smart & Unique Ideas<br>To Grow Your Future.</h2>
+            </header>
+
+            <div class="paragraph-zone">
+                <p>
+                <h2 class="main-headingssss">Smart & Unique Ideas<br>To Grow Your Future.</h2>
+
+                Unlock tailored strategies that drive your business forward with innovation and excellence.
+                We blend creativity with modern solutions to help you achieve outstanding results.
+                </p>
+            </div>
+
+            <nav class="stats-strip">
+                <section class="stat-unit">
+                    <h4>70%</h4>
+                    <span>Annual Growth</span>
+                </section>
+                <section class="stat-unit">
+                    <h4>88%</h4>
+                    <span>Customer Loyalty</span>
+                </section>
+                <section class="stat-unit">
+                    <h4>92%</h4>
+                    <span>Positive Reviews</span>
+                </section>
+            </nav>
+        </article>
+
+        <aside class="visual-panel">
+            <figure class="media-box">
+                <img src="https://i.pinimg.com/1200x/8f/f9/a1/8ff9a1abe4063803ac5a9202aa9a1406.jpg"
+                    alt="Business Showcase">
+            </figure>
+        </aside>
+
+    </section>
+
+    <!--  -->
+
+
+
+
+
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2> About Kambli vision
+
+                </h2>
+                <p>Learn about the story and passion behind the music.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Creating Unforgettable Musical Experiences</h2>
+                    <p>Yash Kambli is a professional DJ and music producer with over 8 years of experience in the
+                        industry. Starting from small house parties to major festivals, Yash has built a reputation for
+                        his unique mixing style and ability to read the crowd.</p>
+                    <p>Specializing in electronic dance music, Yash seamlessly blends genres including house, techno,
+                        trance, and hip-hop to create dynamic sets that keep audiences engaged and energized throughout
+                        the night.</p>
+                    <p>With state-of-the-art equipment and a keen ear for music, Yash ensures every event is a memorable
+                        experience tailored to the client's vision and the audience's energy.</p>
+                    <a href="#contact" class="btn">Get in Touch</a>
+                </div>
+                <div class="about-image">
+                    <img src="./image/Screenshot 2025-09-12 201038.png"
+                        alt="Yash Kambli DJ">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================================== -->
+    <!-- Client Feedback Section -->
+    <section class="service-feedback-area">
+
+        <!-- Unique Title -->
+        <header class="service-feedback-header">
+            <hgroup>
+                <h1 class="main-feedback-title"><mark>Client Feedback on Our DJ Services</mark></h1>
+                <h2 class="sub-feedback-title">What people say about our music, sound & vibe</h2>
+            </hgroup>
+        </header>
+
+
+        <h1 class="main-feedback-title"><mark>Client Feedback on Our DJ Services</mark></h1>
+        <!-- Feedback Cards -->
+        <div class="service-feedback-wrapper">
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “KAMBLI VISION DJ Services truly delivered an unforgettable experience.
+                    The music, lighting, and sound system were top-class, creating the
+                    perfect atmosphere for our event.”
+                </blockquote>
+                <footer class="client-detail">Client Feedback,KAMBLI VISION Event</footer>
+            </article>
+
+
+            <!-- Feedback 2 -->
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “The DJ setup from KAMBLI VISION was flawless. Lights, sound, and energy were incredible. Our club
+                    night felt like a festival.”
+                </blockquote>
+                <footer class="client-detail">Rohit Gupta, Club Night</footer>
+            </article>
+
+
+            <!-- Feedback 3 -->
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “Professional and engaging! KAMBLI VISION DJ Services brought life to our corporate party with
+                    amazing music and smooth transitions.”
+                </blockquote>
+                <footer class="client-detail">Karan Mehta, Corporate Event</footer>
+            </article>
+
+            <!-- Feedback 4 -->
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “KAMBLI VISION DJ Services created the perfect festival vibe. The crowd was energetic, and everyone
+                    enjoyed the night to the fullest.”
+                </blockquote>
+                <footer class="client-detail">neha Patil, Festival Night</footer>
+            </article>
+
+            <!-- Feedback 5 -->
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “Amazing service! The sound quality and playlist were outstanding. KAMBLI VISION DJ Services truly
+                    knows how to set the mood.”
+                </blockquote>
+                <footer class="client-detail">Ankit Deshmukh, Private Party</footer>
+            </article>
+
+            <!-- Feedback 6 -->
+            <article class="service-card">
+                <blockquote class="feedback-quote">
+                    “We loved how KAMBLI VISION DJ Services managed the evening. The music, lights, and overall setup
+                    exceeded our expectations.”
+                </blockquote>
+                <footer class="client-detail">Rhea Kapoor, Birthday Celebration</footer>
+            </article>
+
+        </div>
+    </section>
+
+
+
+
+
+    <!-- ==============dj=============== -->
+    <section class="gear-section">
+        <header>
+            <h1>DJ Equipment</h1>
+            <p>Explore the essential tools every DJ needs to light up the stage with electrifying performances.</p>
+        </header>
+
+        <div class="equipment-layout">
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/1200x/16/29/31/16293181438aa0d213506c6968c37b0c.jpg" alt="DJ Mixer">
+                </figure>
+                <h2 class="equip-title">Professional DJ Mixer</h2>
+                <p class="equip-desc">The heart of every DJ setup, offering seamless transitions and creative sound
+                    mixing.</p>
+                <div class="equip-meta">
+                    <span>Category: Mixer</span>
+                    <span>Power: 250W</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/736x/08/37/0b/08370b88bc2e5a8440789c1b13ba4e52.jpg"
+                        alt="DJ Controller">
+                </figure>
+                <h2 class="equip-title">Digital DJ Controller</h2>
+                <p class="equip-desc">Compact yet powerful, designed for modern performances with laptop integration.
+                </p>
+                <div class="equip-meta">
+                    <span>Category: Controller</span>
+                    <span>USB Powered</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/1200x/4a/3b/0f/4a3b0f164c204923b5ac2550e7b4eecb.jpg"
+                        alt="DJ Headphones">
+                </figure>
+                <h2 class="equip-title">Studio Headphones</h2>
+                <p class="equip-desc">Crystal-clear sound with noise isolation for precise cueing and monitoring.</p>
+                <div class="equip-meta">
+                    <span>Category: Headphones</span>
+                    <span>Wired/Wireless</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/736x/08/d3/ed/08d3eda3768718d691c391c552e360ac.jpg"
+                        alt="DJ Speakers">
+                </figure>
+                <h2 class="equip-title">Powerful DJ Speakers</h2>
+                <p class="equip-desc">Deliver deep bass and sharp highs, making every performance unforgettable.</p>
+                <div class="equip-meta">
+                    <span>Category: Speaker</span>
+                    <span>Power: 500W</span>
+                </div>
+            </article>
+
+        </div>
+
+        <br>
+
+        <div class="equipment-layout">
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/1200x/5c/2e/30/5c2e3068719920740b438ac720bc9542.jpg"
+                        alt="Laser Lights">
+                </figure>
+                <h2 class="equip-title">Laser Lights</h2>
+                <p class="equip-desc">The heart of every DJ setup, offering seamless transitions and creative sound
+                    mixing.</p>
+                <div class="equip-meta">
+                    <span>Category: Mixer</span>
+                    <span>Power: 250W</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/1200x/9d/3b/30/9d3b30a0bc10916b254672c0510018e4.jpg"
+                        alt="DJ Controller">
+                </figure>
+                <h2 class="equip-title">Smoke/Fog Machine</h2>
+                <p class="equip-desc">Compact yet powerful, designed for modern performances with laptop integration.
+                </p>
+                <div class="equip-meta">
+                    <span>Category: Controller</span>
+                    <span>USB Powered</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/736x/8d/7d/75/8d7d75cf381715a8a20775beccc6f2ac.jpg"
+                        alt="DJ Headphones">
+                </figure>
+                <h2 class="equip-title">Monitor Stands</h2>
+                <p class="equip-desc">Crystal-clear sound with noise isolation for precise cueing and monitoring.</p>
+                <div class="equip-meta">
+                    <span>Category: Headphones</span>
+                    <span>Wired/Wireless</span>
+                </div>
+            </article>
+
+            <article class="equip-card">
+                <figure class="equip-media">
+                    <img src="https://i.pinimg.com/736x/4d/9f/81/4d9f81250201b50fc7d5a5f2722767c9.jpg"
+                        alt="DJ Speakers">
+                </figure>
+                <h2 class="equip-title">Powerful DJ Speakers</h2>
+                <p class="equip-desc">Deliver deep bass and sharp highs, making every performance unforgettable.</p>
+                <div class="equip-meta">
+                    <span>Category: Speaker</span>
+                    <span>Power: 500W</span>
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- ==============dj=============== -->
+
+
+
+        <!-- Contact Section -->
+        <section id="contact" style="background: rgba(0, 0, 0, 0.3);">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Reach out to discuss your event and how we can make it unforgettable with music.</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Ashok Nagar,Gamre Chawl, R,no. 5,</p>
+                                <p>Marol Pipeline, Andheri (E),Mumbai-400059</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>+91 9821278276 / 9821741107</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>lahukambli69@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3>Availability</h3>
+                                <p>24/7 for inquiries and bookings</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="eventForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventType">Event Type</label>
+                                <input type="text" id="eventType" placeholder="e.g., Wedding, Club Night, Festival">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" placeholder="Tell us about your event" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-soundcloud"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                </div>
+                <p class="copyright">&copy; Kambli Vision DJ. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Form submission handling
+            document.getElementById('eventForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Thanks for your message! We will get back to you soon.');
+                this.reset();
+            });
+        </script>
+</body>
+
+</html>
